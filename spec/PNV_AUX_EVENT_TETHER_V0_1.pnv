@@ -1,0 +1,66 @@
+# PNV_AUX_EVENT_TETHER_V0_1.pnv
+# Tick-free persistent relational binding.
+
+PNV.VERSION := "0.1"
+PNV.NAME := "PNV_AUX_EVENT_TETHER"
+PNV.MODE := EVENT_DRIVEN
+PNV.TICK_REQUIRED := FALSE
+PNV.FAIL_MODE := FAIL_CLOSED
+
+TYPE AUX_BINDING {
+    object_id      : HASH256
+    state_hash     : HASH256
+    lineage_hash   : HASH256
+    epoch          : UINT64
+    receipt_hash   : HASH256
+}
+
+RELATION COMMIT(PARENT_BINDING, CHECKPOINT) {
+    IF PARENT_BINDING == NULL {
+        REQUIRE CHECKPOINT.parent_id == NULL
+        EPOCH := 0
+    } ELSE {
+        REQUIRE CHECKPOINT.parent_id == PARENT_BINDING.object_id
+        EPOCH := PARENT_BINDING.epoch + 1
+    }
+
+    STATE_HASH := HASH(CHECKPOINT)
+    LINEAGE_HASH := HASH(
+        PARENT_BINDING.lineage_hash,
+        CHECKPOINT.parent_id,
+        CHECKPOINT.object_id
+    )
+
+    RECEIPT := HASH(
+        CHECKPOINT.object_id,
+        STATE_HASH,
+        LINEAGE_HASH,
+        EPOCH
+    )
+
+    BINDING := AUX_BINDING(
+        object_id = CHECKPOINT.object_id,
+        state_hash = STATE_HASH,
+        lineage_hash = LINEAGE_HASH,
+        epoch = EPOCH,
+        receipt_hash = RECEIPT
+    )
+
+    ATOMIC {
+        STORE CHECKPOINT
+        STORE RECEIPT
+        CURRENT := BINDING
+    }
+
+    RETURN BINDING
+}
+
+RELATION FRESH(CURRENT, CHECKPOINT) {
+    REQUIRE CURRENT.object_id == CHECKPOINT.object_id
+    REQUIRE CURRENT.state_hash == HASH(CHECKPOINT)
+    REQUIRE VERIFY(CURRENT.receipt_hash) == PASS
+    RETURN PASS
+}
+
+# Tether continuity is verified descent, not periodic polling.
+# No wall-clock tick participates in COMMIT or FRESH.
