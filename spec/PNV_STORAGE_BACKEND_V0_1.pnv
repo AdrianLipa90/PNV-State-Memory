@@ -1,0 +1,60 @@
+# PNV_STORAGE_BACKEND_V0_1.pnv
+# Native persistence backend contract.
+
+PNV.VERSION := "0.1"
+PNV.NAME := "PNV_STORAGE_BACKEND"
+PNV.COMMIT_ORDER := [OBJECT, RECEIPT, CURRENT]
+PNV.CURRENT_UPDATE := ATOMIC_REPLACE
+PNV.FAIL_MODE := FAIL_CLOSED
+
+TYPE STORAGE_BACKEND {
+    put_object
+    get_object
+    put_receipt
+    get_receipt
+    set_current
+    get_current
+    verify_current
+    recover
+}
+
+RELATION COMMIT(BACKEND, OBJECT, RECEIPT, BINDING) {
+    OID := BACKEND.put_object(OBJECT)
+    REQUIRE OID == BINDING.object_id
+
+    RID := BACKEND.put_receipt(RECEIPT)
+    REQUIRE RID == BINDING.receipt_hash
+
+    BACKEND.set_current(BINDING)
+    REQUIRE BACKEND.verify_current() == PASS
+
+    RETURN PASS
+}
+
+RELATION RECOVER(BACKEND) {
+    CURRENT := BACKEND.get_current()
+    IF CURRENT == NULL {
+        RETURN EMPTY
+    }
+
+    REQUIRE BACKEND.verify_current() == PASS
+    RETURN (
+        CURRENT,
+        BACKEND.get_object(CURRENT.object_id),
+        BACKEND.get_receipt(CURRENT.receipt_hash)
+    )
+}
+
+BACKEND SHM {
+    ROOT := "/dev/shm/ciel_noema/pnv_state_memory"
+    ROLE := LIVE_HOT_PATH
+}
+
+BACKEND FILE {
+    ROOT := CONFIGURED_PERSISTENT_DIRECTORY
+    ROLE := DURABLE_PERSISTENCE
+}
+
+# Crash invariant:
+# OBJECT or RECEIPT may exist without CURRENT.
+# Such records are uncommitted/orphaned and do not advance visible state.
