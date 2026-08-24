@@ -1,0 +1,21 @@
+{
+  "test": "PNV Library Backend / Hydration v0.1",
+  "status": "PASS",
+  "generations": 32,
+  "library_epoch": 31,
+  "library_object_id": "72151725391d4d1d87f6695502dc437e6bdccf09cad0a40790f816dfffee4cd3",
+  "bundle_manifest_hash": "f70c7c0c1b656f39900cb97d6f569d5dd430fc6ef889f25b52b8dbc9a40c159f",
+  "hydrate": {
+    "status": "PASS",
+    "source": "LIBRARY_BUNDLE",
+    "target": "/dev/shm/ciel_noema/pnv_state_memory_library_bench",
+    "object_id": "72151725391d4d1d87f6695502dc437e6bdccf09cad0a40790f816dfffee4cd3",
+    "epoch": 31,
+    "tick_required": false
+  },
+  "shm_verify_current": true,
+  "writeback_manifest_hash": "f70c7c0c1b656f39900cb97d6f569d5dd430fc6ef889f25b52b8dbc9a40c159f",
+  "writeback_equal": true,
+  "test_suite": "57/57 PASS",
+  "evidence_scope": "computational Library bundle verification, live /dev/shm hydration, and event-driven writeback"
+}
