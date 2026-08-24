@@ -1,0 +1,90 @@
+# PNV_STATE_MEMORY_V0_1.pnv
+# Native persistence contract for PhaseNav Natural / PNV.
+
+PNV.VERSION   := "0.1"
+PNV.NAME      := "PNV_STATE_MEMORY"
+PNV.MODE      := APPEND_ONLY
+PNV.FAIL_MODE := FAIL_CLOSED
+
+TYPE PNV_STATE_OBJECT {
+    state_sigma        : BYTES
+    relations          : LIST
+    phase_state        : MAP
+    geometry           : MAP
+    lineage_parent     : HASH256?
+    object_id          : HASH256
+    integrity_hash     : HASH256
+    evidence_class     : STRING
+    metadata           : MAP
+}
+
+RELATION SNAPSHOT(INPUT_STATE, RELATIONS, PHASE, GEOMETRY, PARENT, META) {
+    CORE := canonical(
+        INPUT_STATE,
+        RELATIONS,
+        PHASE,
+        GEOMETRY,
+        PARENT,
+        META
+    )
+
+    OBJECT_ID := BLAKE2B256("PNV_STATE_OBJECT" || CORE)
+    INTEGRITY := BLAKE2B256("PNV_STATE_INTEGRITY" || OBJECT_ID || CORE)
+
+    RETURN PNV_STATE_OBJECT(
+        state_sigma    = INPUT_STATE,
+        relations      = RELATIONS,
+        phase_state    = PHASE,
+        geometry       = GEOMETRY,
+        lineage_parent = PARENT,
+        object_id      = OBJECT_ID,
+        integrity_hash = INTEGRITY,
+        evidence_class = META.evidence_class,
+        metadata       = META
+    )
+}
+
+RELATION VERIFY(OBJECT) {
+    CORE := canonical(
+        OBJECT.state_sigma,
+        OBJECT.relations,
+        OBJECT.phase_state,
+        OBJECT.geometry,
+        OBJECT.lineage_parent,
+        OBJECT.metadata
+    )
+
+    EXPECTED_ID := BLAKE2B256("PNV_STATE_OBJECT" || CORE)
+    EXPECTED_INTEGRITY := BLAKE2B256(
+        "PNV_STATE_INTEGRITY" || EXPECTED_ID || CORE
+    )
+
+    REQUIRE OBJECT.object_id == EXPECTED_ID
+    REQUIRE OBJECT.integrity_hash == EXPECTED_INTEGRITY
+
+    RETURN PASS
+}
+
+RELATION DESCEND(PARENT_OBJECT, NEXT_STATE, NEXT_RELATIONS, NEXT_PHASE, NEXT_GEOMETRY, META) {
+    REQUIRE VERIFY(PARENT_OBJECT) == PASS
+
+    CHILD := SNAPSHOT(
+        NEXT_STATE,
+        NEXT_RELATIONS,
+        NEXT_PHASE,
+        NEXT_GEOMETRY,
+        PARENT_OBJECT.object_id,
+        META
+    )
+
+    RETURN CHILD
+}
+
+RELATION RESTORE(OBJECT) {
+    REQUIRE VERIFY(OBJECT) == PASS
+    RETURN OBJECT.state_sigma
+}
+
+# Initial addressing concept:
+# ADDRESS := DOMAIN || PHASE_CLASS || OBJECT_ID
+# Exact encoding is intentionally versioned separately from this object contract.
