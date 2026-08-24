@@ -1,0 +1,52 @@
+# PNV_EULER_REAL_IMAG_BRIDGE_V0_1.pnv
+# Exact algebraic bridge between C^36 and R^72.
+
+PNV.VERSION := "0.1"
+PNV.NAME := "PNV_EULER_REAL_IMAG_BRIDGE"
+PNV.COMPLEX_DIM := 36
+PNV.REAL_DIM := 72
+PNV.FAIL_MODE := FAIL_CLOSED
+
+RELATION REALIFY(Z) {
+    REQUIRE DIM(Z) == 36
+    RETURN CONCAT(RE(Z), IM(Z))
+}
+
+RELATION COMPLEXIFY(R) {
+    REQUIRE DIM(R) == 72
+    X := R[0:36]
+    Y := R[36:72]
+    RETURN NORMALIZE(X + i*Y)
+}
+
+RELATION COMPLEX_STRUCTURE_J() {
+    I := IDENTITY[36]
+    Z := ZERO[36,36]
+    J := BLOCK([[Z,-I],[I,Z]])
+    REQUIRE J*J == -IDENTITY[72]
+    RETURN J
+}
+
+RELATION EULER_ROTATION_REAL(THETA) {
+    I := IDENTITY[36]
+    R := BLOCK([
+        [ COS(THETA)*I, -SIN(THETA)*I ],
+        [ SIN(THETA)*I,  COS(THETA)*I ]
+    ])
+    REQUIRE TRANSPOSE(R)*R == IDENTITY[72]
+    RETURN R
+}
+
+RELATION EULER_BRIDGE(PSI, THETA) {
+    R0 := REALIFY(PSI)
+    R1 := EULER_ROTATION_REAL(THETA) * R0
+    PSI1 := COMPLEXIFY(R1)
+
+    EXPECTED := EXP(i*THETA) * PSI
+    REQUIRE L2(PSI1 - EXPECTED) <= EPS
+
+    RETURN PSI1
+}
+
+# exp(i*theta)=cos(theta)+i*sin(theta)
+# therefore multiplication in C^36 equals planar rotation in R^72.
