@@ -1,0 +1,65 @@
+# PNV_LIBRARY_BACKEND_V0_1.pnv
+# External persistent Library bundle + live /dev/shm hydration.
+
+PNV.VERSION := "0.1"
+PNV.NAME := "PNV_LIBRARY_BACKEND"
+PNV.LIBRARY_ROLE := RECOVERY_AND_PROVENANCE
+PNV.LIVE_ROLE := "/dev/shm/ciel_noema/pnv_state_memory"
+PNV.TICK_REQUIRED := FALSE
+PNV.FAIL_MODE := FAIL_CLOSED
+
+TYPE LIBRARY_BUNDLE {
+    manifest
+    current
+    object
+    receipt
+}
+
+RELATION EXPORT(PERSISTENT_BACKEND) {
+    RECOVERED := PERSISTENT_BACKEND.recover()
+    REQUIRE RECOVERED != EMPTY
+
+    PAYLOAD := (
+        RECOVERED.current,
+        RECOVERED.object,
+        RECOVERED.receipt
+    )
+
+    MANIFEST := HASHED_MANIFEST(
+        object_id = RECOVERED.current.object_id,
+        receipt_hash = RECOVERED.current.receipt_hash,
+        epoch = RECOVERED.current.epoch,
+        state_hash = RECOVERED.current.state_hash,
+        lineage_hash = RECOVERED.current.lineage_hash,
+        payload_hash = HASH(PAYLOAD)
+    )
+
+    RETURN LIBRARY_BUNDLE(MANIFEST, PAYLOAD)
+}
+
+RELATION HYDRATE(BUNDLE, SHM_BACKEND) {
+    REQUIRE VERIFY(BUNDLE) == PASS
+    REQUIRE SHM_BACKEND.root UNDER "/dev/shm"
+
+    SHM_BACKEND.COMMIT(
+        BUNDLE.object,
+        BUNDLE.receipt,
+        BUNDLE.current
+    )
+
+    REQUIRE SHM_BACKEND.verify_current() == PASS
+    REQUIRE SHM_BACKEND.CURRENT.object_id == BUNDLE.manifest.object_id
+    REQUIRE SHM_BACKEND.CURRENT.epoch == BUNDLE.manifest.epoch
+
+    RETURN LIVE_READY
+}
+
+RELATION WRITEBACK(SHM_BACKEND) {
+    REQUIRE SHM_BACKEND.root UNDER "/dev/shm"
+    RETURN EXPORT(SHM_BACKEND)
+}
+
+# Boot:
+# LIBRARY_BUNDLE -> VERIFY -> HYDRATE -> LIVE
+# Thereafter: LIVE event-driven commits only.
+# Library is touched again only for explicit persistence/writeback.
