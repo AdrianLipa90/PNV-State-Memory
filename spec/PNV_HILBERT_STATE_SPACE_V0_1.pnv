@@ -1,0 +1,110 @@
+# PNV_HILBERT_STATE_SPACE_V0_1.pnv
+# Computational Hilbert-state workspace for PhaseNav / PNV trajectories.
+
+PNV.VERSION := "0.1"
+PNV.NAME    := "PNV_HILBERT_STATE_SPACE"
+PNV.DIM     := 36
+PNV.FIELD   := COMPLEX
+PNV.MODE    := APPEND_ONLY
+PNV.FAIL_MODE := FAIL_CLOSED
+
+TYPE HILBERT_STATE {
+    vector       : COMPLEX[36]
+    norm         : FLOAT
+    phase        : FLOAT[36]
+    state_id     : HASH256
+    label        : STRING
+}
+
+RELATION NORMALIZE(V) {
+    REQUIRE dim(V) == 36
+    REQUIRE finite(V)
+    REQUIRE norm(V) > 0
+    RETURN V / norm(V)
+}
+
+RELATION INNER(A, B) {
+    REQUIRE dim(A) == dim(B) == 36
+    RETURN conjugate(A) dot B
+}
+
+RELATION FIDELITY(A, B) {
+    RETURN abs(INNER(A, B))^2
+}
+
+RELATION FUBINI_STUDY(A, B) {
+    RETURN acos(clamp(abs(INNER(A, B)), 0, 1))
+}
+
+RELATION UNITARY(U) {
+    REQUIRE shape(U) == [36,36]
+    RETURN approx_equal(adjoint(U) * U, IDENTITY_36)
+}
+
+RELATION TRANSFORM(STATE, U) {
+    REQUIRE UNITARY(U) == TRUE
+    NEXT := NORMALIZE(U * STATE.vector)
+    RETURN HILBERT_STATE(NEXT)
+}
+
+RELATION PHASE_GATE(PHI[36]) {
+    RETURN diag(exp(i * PHI))
+}
+
+RELATION PLANE_ROTATION(i, j, theta, phase) {
+    REQUIRE i != j
+    REQUIRE 0 <= i < 36
+    REQUIRE 0 <= j < 36
+    RETURN U_ij(theta, phase)
+}
+
+RELATION PATH(INITIAL, OPERATORS) {
+    STATES := [INITIAL]
+    CURRENT := INITIAL
+    FOR U IN OPERATORS {
+        CURRENT := TRANSFORM(CURRENT, U)
+        STATES += CURRENT
+    }
+    RETURN STATES
+}
+
+RELATION PANCHARATNAM_BERRY(PATH, CLOSE_LOOP=TRUE) {
+    REQUIRE count(PATH) >= 2
+    PRODUCT := 1 + 0i
+    EDGES := consecutive(PATH, CLOSE_LOOP)
+    FOR (A,B) IN EDGES {
+        Z := INNER(A.vector, B.vector)
+        REQUIRE abs(Z) > 0
+        PRODUCT := PRODUCT * Z / abs(Z)
+    }
+    RETURN arg(PRODUCT)
+}
+
+RELATION FS_PATH_LENGTH(PATH) {
+    RETURN sum(FUBINI_STUDY(A.vector, B.vector) FOR (A,B) IN consecutive(PATH, FALSE))
+}
+
+RELATION CHECKPOINT(STATE, PARENT, RELATION_NAME, GEOMETRY, META) {
+    CORE := canonical(
+        STATE.vector,
+        STATE.phase,
+        PARENT,
+        RELATION_NAME,
+        GEOMETRY,
+        META
+    )
+    OBJECT_ID := BLAKE2B256("PNV_HILBERT_CHECKPOINT" || CORE)
+    INTEGRITY := BLAKE2B256("PNV_HILBERT_INTEGRITY" || OBJECT_ID || CORE)
+    RETURN {
+        state: STATE,
+        parent_id: PARENT,
+        relation: RELATION_NAME,
+        geometry: GEOMETRY,
+        metadata: META,
+        object_id: OBJECT_ID,
+        integrity_hash: INTEGRITY
+    }
+}
+
+# The runtime implementation is finite-dimensional and computational.
+# Physical evidential status is attached separately to the source state and experiment receipt.
