@@ -1,0 +1,19 @@
+{
+  "test": "PNV Euler Real-Imag Bridge v0.1",
+  "status": "PASS",
+  "complex_dimension": 36,
+  "real_dimension": 72,
+  "angles_tested": [
+    0,
+    0.4487989505128276,
+    1.5707963267948966,
+    3.141592653589793,
+    6.283185307179586,
+    12.566370614359172
+  ],
+  "max_equivalence_error_l2": 5.111550453101011e-17,
+  "max_norm_delta": 1.1102230246251565e-16,
+  "complex_structure_J_squared_error": 0.0,
+  "test_suite": "30/30 PASS",
+  "evidence_scope": "exact computational algebra C^36 <-> R^72"
+}
