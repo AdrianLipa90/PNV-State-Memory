@@ -2,3 +2,4 @@ from .hilbert import HilbertError, HilbertState, HilbertStateSpace
 from .htri import HTRIFrame, HTRIKuramotoHilbert
 from .transport36 import HilbertTransport36, TransportStep
 from .euler_bridge import EulerBridge, EulerBridgeFrame
+from .euler_pipeline import EulerHTRIRoundTrip, HTRIEulerPersistencePipeline
