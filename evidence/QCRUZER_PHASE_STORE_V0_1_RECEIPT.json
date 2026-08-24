@@ -1,0 +1,25 @@
+{
+  "test": "QCRUZER Phase Store v0.1 live implementation",
+  "status": "PASS",
+  "runtime_surface": "/dev/shm/ciel_noema/qcruzer",
+  "surface_marker": {
+    "bind_active": false,
+    "created_unix_ns": 1787603919052344350,
+    "live_root": "/dev/shm/ciel_noema/qcruzer",
+    "runtime_rule": "ALL_QCRUZER_IO_THROUGH_DEV_SHM",
+    "schema": "QCRUZER-LIVE-SURFACE/0.1",
+    "source_bound": null
+  },
+  "generations": 256,
+  "final_epoch": 255,
+  "final_object_id": "1df4c684e9c7f32989da3ece6d3d31639660e925de97ae8ed3d69d83f1c9cc46",
+  "complex_dimension": 36,
+  "real_dimension": 72,
+  "r_initial": 0.8522177497564434,
+  "r_final": 0.9777639436806077,
+  "backend_verify_current": true,
+  "tick_required": false,
+  "test_suite": "67/67 PASS",
+  "prior_failure": "6 failures due checkpoint API mismatch (unsupported phase kwarg); corrected to canonical Hilbert checkpoint schema and full suite rerun",
+  "evidence_scope": "computational C^36/R^72 HTRI dynamics persisted through canonical /dev/shm QCRUZER surface"
+}
