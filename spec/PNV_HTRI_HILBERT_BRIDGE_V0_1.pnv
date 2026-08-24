@@ -1,0 +1,85 @@
+# PNV_HTRI_HILBERT_BRIDGE_V0_1.pnv
+# HTRI/Kuramoto -> Hilbert C^36 -> PNV lineage bridge
+
+PNV.VERSION := "0.1"
+PNV.NAME := "PNV_HTRI_HILBERT_BRIDGE"
+PNV.DIM := 36
+PNV.SOURCE_CLASS := ENDOGENOUS_RUNTIME_DYNAMICS
+PNV.FAIL_MODE := FAIL_CLOSED
+
+TYPE HTRI_PHASE_STATE {
+    theta : VECTOR[N]
+    r     : FLOAT
+    psi   : FLOAT
+}
+
+TYPE HILBERT_FRAME {
+    step        : INT
+    time        : FLOAT
+    state       : COMPLEX_VECTOR[36]
+    order_r     : FLOAT
+    order_psi   : FLOAT
+    checkpoint  : HASH256
+}
+
+RELATION KURAMOTO_STEP(THETA, OMEGA, K, DT) {
+    FOR i IN 0..N-1 {
+        C_i := MEAN_j( SIN(THETA_j - THETA_i) )
+        THETA_NEXT_i := THETA_i + DT * (OMEGA_i + K * C_i)
+    }
+    RETURN THETA_NEXT
+}
+
+RELATION ORDER_PARAMETER(THETA) {
+    Z := MEAN_j( EXP(i * THETA_j) )
+    RETURN (ABS(Z), ARG(Z))
+}
+
+RELATION EMBED_HILBERT_36(THETA) {
+    V := ZERO_COMPLEX_VECTOR[36]
+    FOR i IN 0..N-1 {
+        V_i := EXP(i * THETA_i)
+    }
+    RETURN NORMALIZE(V)
+}
+
+RELATION HTRI_EVOLVE_TO_PNV(INITIAL_THETA, OMEGA, K, DT, STEPS) {
+    THETA := INITIAL_THETA
+    PARENT := NULL
+
+    FOR s IN 0..STEPS {
+        (r, psi) := ORDER_PARAMETER(THETA)
+        PSI_s := EMBED_HILBERT_36(THETA)
+
+        CP_s := SNAPSHOT(
+            INPUT_STATE = PSI_s,
+            RELATIONS = [HTRI_KURAMOTO_EVOLVE],
+            PHASE = {theta: THETA, order_r: r, order_psi: psi},
+            GEOMETRY = {
+                fubini_study: ENABLED,
+                pancharatnam_berry: ENABLED
+            },
+            PARENT = PARENT,
+            META = {
+                source_class: ENDOGENOUS_RUNTIME_DYNAMICS,
+                step: s,
+                time: s * DT
+            }
+        )
+
+        EMIT HILBERT_FRAME(
+            step = s,
+            time = s * DT,
+            state = PSI_s,
+            order_r = r,
+            order_psi = psi,
+            checkpoint = CP_s.object_id
+        )
+
+        PARENT := CP_s.object_id
+        THETA := KURAMOTO_STEP(THETA, OMEGA, K, DT)
+    }
+}
+
+# Geometry is evaluated on projective Hilbert states.
+# Global phase-equivalent vectors represent the same projective point.
