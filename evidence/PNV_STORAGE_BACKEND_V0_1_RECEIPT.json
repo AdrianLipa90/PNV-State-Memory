@@ -1,0 +1,16 @@
+{
+  "test": "PNV Storage Backend v0.1",
+  "status": "PASS",
+  "commits": 128,
+  "final_epoch": 127,
+  "shm_root": "/dev/shm/ciel_noema/pnv_state_memory_bench_v01",
+  "shm_live_surface": true,
+  "shm_verify_current": true,
+  "file_verify_current": true,
+  "shm_final_object": "8ce790d90e469a7be0f8d3b4ecd28a57f06ac117e00b03b22275f9948a34f529",
+  "file_final_object": "8ce790d90e469a7be0f8d3b4ecd28a57f06ac117e00b03b22275f9948a34f529",
+  "same_final_object": true,
+  "test_suite": "51/51 PASS",
+  "prior_environment_failure": "initial 49/51 due permission denied creating /dev/shm/ciel_noema child; surface permissions repaired, then full suite rerun",
+  "evidence_scope": "computational storage atomicity, recovery, and live /dev/shm routing"
+}
