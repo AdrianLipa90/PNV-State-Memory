@@ -1,0 +1,19 @@
+{
+  "test": "PNV HTRI Euler Persistence Pipeline v0.1",
+  "status": "PASS",
+  "complex_dimension": 36,
+  "real_dimension": 72,
+  "phase_schedule": "256 samples over [0, 4pi)",
+  "summary": {
+    "records": 256,
+    "max_route_error_l2": 2.242025235105681e-16,
+    "mean_route_error_l2": 4.2009697860012084e-17,
+    "min_route_fidelity": 0.9999999999999996,
+    "lineage_valid": true,
+    "r_initial": 0.8522177497564434,
+    "r_final": 0.9777639436806077,
+    "r_mean": 0.9358853517431138
+  },
+  "test_suite": "36/36 PASS",
+  "evidence_scope": "computational commutative diagram and persistence-lineage validation"
+}

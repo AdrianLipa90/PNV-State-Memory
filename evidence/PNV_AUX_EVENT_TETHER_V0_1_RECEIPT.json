@@ -1,0 +1,12 @@
+{
+  "test": "PNV AUX Event-Driven Tether v0.1",
+  "status": "PASS",
+  "generations": 64,
+  "final_epoch": 63,
+  "tick_required": false,
+  "freshness_final": true,
+  "genesis_to_final_continuity": true,
+  "test_suite": "43/43 PASS",
+  "prior_failure": "NameError due to missing import copy; fixed and full suite rerun",
+  "evidence_scope": "computational event-driven lineage/freshness semantics"
+}

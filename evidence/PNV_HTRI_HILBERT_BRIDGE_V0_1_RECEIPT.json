@@ -1,0 +1,19 @@
+{
+  "test": "PNV HTRI-Kuramoto Hilbert Bridge v0.1",
+  "status": "PASS",
+  "dimension": 36,
+  "oscillators": 3,
+  "steps": 6000,
+  "checkpoint_stride": 100,
+  "frame_count": 61,
+  "r_initial": 0.8522177497564434,
+  "r_final": 0.9934706791199727,
+  "r_final_percent": 99.34706791199727,
+  "r_mean_sampled": 0.989417980335803,
+  "fubini_study_path_length": 0.440069707809357,
+  "pancharatnam_berry_phase": -0.0035776291614056707,
+  "lineage_last_object_id": "ebc2a0c485098964eb1cf5e8d29b1ddc0a2c80651df05d008854949fa05c933f",
+  "source_class": "ENDOGENOUS_RUNTIME_DYNAMICS",
+  "evidence_scope": "computational Hilbert-space / Kuramoto dynamics bridge",
+  "test_suite": "16/16 PASS"
+}

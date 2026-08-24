@@ -1,0 +1,47 @@
+# PNV_HTRI_EULER_PERSISTENCE_PIPELINE_V0_1.pnv
+# Commutative HTRI -> C^36 -> R^72 -> C^36 -> PNV persistence path.
+
+PNV.VERSION := "0.1"
+PNV.NAME := "PNV_HTRI_EULER_PERSISTENCE_PIPELINE"
+PNV.FAIL_MODE := FAIL_CLOSED
+
+RELATION COMMUTATIVE_PHASE_STEP(THETA, DELTA, PARENT) {
+    PSI := EMBED_HILBERT_36(THETA)
+
+    # Route A: complex phase action.
+    PSI_A := EXP(i*DELTA) * PSI
+
+    # Route B: real doubled-space Euler action.
+    R0 := REALIFY(PSI)
+    R1 := EULER_ROTATION_REAL(DELTA) * R0
+    PSI_B := COMPLEXIFY(R1)
+
+    ERR := L2(PSI_A - PSI_B)
+    REQUIRE ERR <= EPS
+
+    CP := SNAPSHOT(
+        INPUT_STATE = PSI_B,
+        RELATIONS = [HTRI_EULER_REAL72_PERSIST],
+        PHASE = {delta: DELTA},
+        GEOMETRY = {
+            complex_dimension: 36,
+            real_dimension: 72,
+            route_error_l2: ERR
+        },
+        PARENT = PARENT,
+        META = {
+            source_class: ENDOGENOUS_RUNTIME_DYNAMICS
+        }
+    )
+
+    RETURN CP
+}
+
+THEOREM COMMUTATIVE_EULER_BRIDGE {
+    FOR ALL PSI IN C^36, THETA IN R:
+        COMPLEXIFY(
+            EULER_ROTATION_REAL(THETA) * REALIFY(PSI)
+        )
+        ==
+        EXP(i*THETA) * PSI
+}
