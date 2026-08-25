@@ -38,6 +38,35 @@ Implemented experimental layers:
 
 Current software experiments are explicitly classified as architecture/dynamics tests. Hardware measurement and physical quantum-coherence validation remain separate evidence layers.
 
+## Native causal-relational memory
+
+The current feature line extends persistence from isolated checkpoints to verified trajectories through PNV radicals.
+
+Canonical runtime rules:
+
+```text
+SUPER_CURRENT = single authority
+CONTINUITY = VERIFIED_DESCENT
+ENTRYPOINT = ADMIT
+TICK_REQUIRED = false
+```
+
+Native causal memory adds:
+
+- parent→child causal edges derived from verified lineage,
+- directional recall from an origin radical through the current trajectory,
+- backward `RECALL_CAUSE`,
+- forward `RECALL_EFFECTS`,
+- directed `CAUSAL_DISTANCE`,
+- M0-M11 causal indexing,
+- operational salience,
+- non-destructive consolidation with lineage preservation,
+- `WHY` and `WHAT_FOLLOWED` query semantics.
+
+See `docs/NATIVE_CAUSAL_MEMORY.md`, `spec/PNV_NATIVE_CAUSAL_RELATIONAL_MEMORY_V0_8.pnv`, and `spec/PNV_NATIVE_CAUSAL_QUERY_RUNTIME_V0_9.pnv`.
+
+The current evidence receipts preserve the recovery boundary explicitly: continuity across a volatile `/dev/shm` reset is recorded as unverified, while verified local descent resumes after the imported provenance reference.
+
 ## Repository boundary
 
 PhaseNav Natural / PNCS owns language and relational semantics.
@@ -51,6 +80,7 @@ PNV-State-Memory owns:
 - integrity,
 - recovery,
 - storage-profile experiments,
+- native causal-relational memory semantics,
 - later hardware adapters.
 
 ## Core direction
@@ -62,8 +92,11 @@ See:
 - `docs/ARCHITECTURE.md`
 - `docs/EVIDENCE_POLICY.md`
 - `docs/ROADMAP.md`
+- `docs/NATIVE_CAUSAL_MEMORY.md`
 - `spec/PNV_STATE_MEMORY_V0_1.pnv`
+- `spec/PNV_NATIVE_CAUSAL_RELATIONAL_MEMORY_V0_8.pnv`
+- `spec/PNV_NATIVE_CAUSAL_QUERY_RUNTIME_V0_9.pnv`
 
 ## Status
 
-**v0.1 — experimental architecture bootstrap**
+**v0.9 feature branch — native causal-relational memory runtime validated computationally**
