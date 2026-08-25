@@ -63,7 +63,9 @@ Native causal memory adds:
 - non-destructive consolidation with lineage preservation,
 - `WHY` and `WHAT_FOLLOWED` query semantics.
 
-See `docs/NATIVE_CAUSAL_MEMORY.md`, `spec/PNV_NATIVE_CAUSAL_RELATIONAL_MEMORY_V0_8.pnv`, and `spec/PNV_NATIVE_CAUSAL_QUERY_RUNTIME_V0_9.pnv`.
+The v1.0 admission-aware interface makes `WHY`, `WHAT_FOLLOWED`, and `RECALL` read-only by default. Querying memory does not create memory. A result becomes part of the accepted trajectory only through explicit `ADMIT_QUERY_RESULT(..., PROMOTE=TRUE)`, provenance verification, radical append, and `SUPER_CURRENT` commit.
+
+See `docs/NATIVE_CAUSAL_MEMORY.md`, `docs/ADMISSION_AWARE_MEMORY.md`, `spec/PNV_NATIVE_CAUSAL_RELATIONAL_MEMORY_V0_8.pnv`, `spec/PNV_NATIVE_CAUSAL_QUERY_RUNTIME_V0_9.pnv`, and `spec/PNV_NATIVE_ADMISSION_AWARE_MEMORY_INTERFACE_V1_0.pnv`.
 
 The current evidence receipts preserve the recovery boundary explicitly: continuity across a volatile `/dev/shm` reset is recorded as unverified, while verified local descent resumes after the imported provenance reference.
 
@@ -81,6 +83,7 @@ PNV-State-Memory owns:
 - recovery,
 - storage-profile experiments,
 - native causal-relational memory semantics,
+- admission-aware recall semantics,
 - later hardware adapters.
 
 ## Core direction
@@ -93,10 +96,12 @@ See:
 - `docs/EVIDENCE_POLICY.md`
 - `docs/ROADMAP.md`
 - `docs/NATIVE_CAUSAL_MEMORY.md`
+- `docs/ADMISSION_AWARE_MEMORY.md`
 - `spec/PNV_STATE_MEMORY_V0_1.pnv`
 - `spec/PNV_NATIVE_CAUSAL_RELATIONAL_MEMORY_V0_8.pnv`
 - `spec/PNV_NATIVE_CAUSAL_QUERY_RUNTIME_V0_9.pnv`
+- `spec/PNV_NATIVE_ADMISSION_AWARE_MEMORY_INTERFACE_V1_0.pnv`
 
 ## Status
 
-**v0.9 feature branch — native causal-relational memory runtime validated computationally**
+**v1.0 feature branch — native causal-relational memory with admission-aware recall validated computationally**
