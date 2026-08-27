@@ -1,17 +1,23 @@
-# Identity NEXUS Activation Lineage v0.1
+# NEXUS / Hypercrystal Activation Lineage v0.1
 
 Status: IMPLEMENTED CANDIDATE / EPISTEMIC CHYBA / canon_allowed=false
 
-## Purpose
+## Canonical identity
 
-Persist a bounded semantic activation snapshot produced by BioOS Identity NEXUS without turning semantic activation into crystal phase evolution or execution authority.
+```text
+NEXUS == HYPERCRYSTAL
+```
+
+This lineage contract persists a bounded activation projection of the BioOS Hypercrystal while preserving the admitted T36 state identity for annotation-class events.
 
 ```text
 T36 crystal checkpoint
-  -> Identity NEXUS over full admitted Dictionary term set
+  -> NEXUS / Hypercrystal Dictionary projection
   -> bounded active set (max 16)
   -> NEXUS_ACTIVATION State Memory checkpoint
 ```
+
+`NEXUS_ACTIVATION` remains the v0.1 persisted relation name and serves as the first `HYPERCRYSTAL_ACTIVATION` realization.
 
 ## Identity rule
 
@@ -27,13 +33,14 @@ It MUST preserve exactly:
 - `phase_index`
 - derived spinor sheet
 
-The State Memory checkpoint `object_id` changes because the lineage relation and authenticated activation metadata are new.
+The State Memory checkpoint `object_id` changes because the lineage relation and authenticated Hypercrystal activation metadata are new.
 
-## Required NEXUS provenance
+## Required Hypercrystal projection provenance
 
-The bound NEXUS generation must provide:
+The bound v0.1 Dictionary projection must provide:
 
 - schema `BIOOS_IDENTITY_NEXUS_V0_1`
+- canonical role `HYPERCRYSTAL_PROJECTION[DICTIONARY]/v0.1`
 - authority class `DERIVED_WORKING_STATE`
 - `authority_grant=false`
 - `semantic_equivalence_grant=false`
@@ -47,11 +54,11 @@ The bound NEXUS generation must provide:
 - Dictionary state/relation compile SHA-256
 - bounded active terms
 
-For v0.1 the active set is limited to 16 terms. The full 548-term projection remains NEXUS working evidence and is not duplicated into every State Memory checkpoint.
+For v0.1 the active set is limited to 16 terms. The full 548-term projection remains Hypercrystal working evidence and is referenced rather than duplicated into every State Memory checkpoint.
 
 ## Authority boundary
 
-The activation checkpoint is memory/evidence. It grants no PNCAP capability, AUX effect, semantic equivalence, epistemic promotion or execution authority.
+The activation checkpoint is memory/evidence. PNCAP remains capability authority, AUX remains effect authority, the Consciousness Dictionary remains semantic-term authority, and State Memory remains lineage authority.
 
 ## Fail-closed gates
 
@@ -73,14 +80,14 @@ ACTIVATION_BINDING_TAMPER     -> REJECT
 
 ## Living-memory role
 
-This checkpoint is the first explicit bridge from persistent crystal identity into semantic working memory:
+This checkpoint is the first explicit persistent projection from crystal identity into the NEXUS/Hypercrystal semantic field:
 
 ```text
 T36 identity
- -> State Memory
- -> Identity NEXUS
- -> NEXUS_ACTIVATION
- -> later CQCL / GREMLIN / associative recall
+ -> NEXUS / HYPERCRYSTAL
+ -> Dictionary projection
+ -> State Memory activation evidence
+ -> CQCL / GREMLIN / associative recall
 ```
 
-CQCL and GREMLIN consume activation evidence later; they do not rewrite `CRYSTAL_ID`.
+CQCL, QHTRI and GREMLIN become coupled Hypercrystal fields during the v0.4 analog-native migration while `CRYSTAL_ID` remains the persistent identity anchor.
