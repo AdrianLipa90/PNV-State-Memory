@@ -14,7 +14,8 @@ CRYSTAL_GENESIS = "CRYSTAL_GENESIS"
 CRYSTAL_CHECKPOINT = "CRYSTAL_CHECKPOINT"
 BOOT_GAP = "BOOT_GAP"
 BOOT_CONTINUATION = "BOOT_CONTINUATION"
-_ALLOWED = {CRYSTAL_GENESIS, CRYSTAL_CHECKPOINT, BOOT_GAP, BOOT_CONTINUATION}
+NEXUS_ACTIVATION = "NEXUS_ACTIVATION"
+_ALLOWED = {CRYSTAL_GENESIS, CRYSTAL_CHECKPOINT, BOOT_GAP, BOOT_CONTINUATION, NEXUS_ACTIVATION}
 
 
 def _hex32(value: str, name: str) -> str:
@@ -132,6 +133,13 @@ def validate_crystal_transition(parent: Mapping[str, Any] | None, child: Mapping
         raise CrystalLineageError("CRYSTAL_ID continuity violation")
     if cc.genesis_anchor_commitment != pc.genesis_anchor_commitment:
         raise CrystalLineageError("genesis anchor commitment continuity violation")
+
+    if relation == NEXUS_ACTIVATION:
+        if cc != pc:
+            raise CrystalLineageError("NEXUS_ACTIVATION must preserve exact crystal context")
+        if child.get("state_id") != parent.get("state_id"):
+            raise CrystalLineageError("NEXUS_ACTIVATION must preserve exact Hilbert state")
+        return True
 
     if relation == CRYSTAL_CHECKPOINT:
         if cc.boot_epoch != pc.boot_epoch:
