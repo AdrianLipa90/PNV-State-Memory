@@ -28,13 +28,14 @@ PNV_ANALOG_STATE_OBJECT = {
   relations,
   geometry,
   temporal_state,
+  semantic_evidence,
   lineage_parent,
-  evidence,
+  checkpoint_evidence,
   realization_bindings[]
 }
 ```
 
-`semantic_commitment` is derived from the PASA canonical semantic normal form. `realization_bindings` are evidence about materialization and remain outside the semantic commitment.
+`semantic_evidence` participates in the semantic normal form where provenance is part of an observation's meaning. `checkpoint_evidence` records later receipts, audits and annotations while preserving the semantic commitment. `realization_bindings` record materialization and also remain outside the semantic commitment.
 
 ## Identity hierarchy
 
@@ -92,6 +93,7 @@ Examples:
 ```text
 IEEE754_F64_LE_36
 T36I_BINARY_V0_1
+PNVH_BINARY_V0_1
 PAUX_EXACT_V0_1
 PAUX_C_V0_1
 PAUX_R_V0_1
@@ -103,7 +105,7 @@ PNSTORE_MEDIA_V0_1
 
 Meaningful state evolution changes the semantic commitment and creates a descendant state checkpoint.
 
-Additional evidence about an unchanged semantic state may create an identity-preserving annotation checkpoint with the same semantic commitment and state identity context.
+Additional checkpoint evidence about an unchanged semantic state creates an identity-preserving annotation checkpoint with the same semantic commitment and state identity context.
 
 This provides two explicit transition classes:
 
@@ -120,7 +122,7 @@ live semantic state
  -> semantic commitment
  -> State Memory checkpoint
  -> associative/NEXUS/CQCL operations
- -> destination-selected realization only when required
+ -> destination-selected realization when required
 ```
 
 ## Persistence flow
