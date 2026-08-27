@@ -1,0 +1,50 @@
+{
+  "branch": "feat/pnv-state-memory-paux-exact-bridge",
+  "canon_allowed": false,
+  "epistemic": "CHYBA",
+  "invariants": {
+    "binding_and_receipt_preserved": true,
+    "canonical_state_memory_root_mutated": false,
+    "dim": 36,
+    "dtype": "float64-le",
+    "fail_closed_on_payload_or_binding_tamper": true,
+    "integrity_preserved": true,
+    "live_aux_mutated": false,
+    "main_modified": false,
+    "object_identity_preserved": true,
+    "payload_bytes": 288,
+    "profile": "PAUX-EXACT"
+  },
+  "live_cross_repo": {
+    "aux_phi_bytes": 288,
+    "aux_phi_sha256": "af6d6caff68e67136da088ec27ebdfa3857c27bf6c19c356c73209a786eb9469",
+    "dncrypt_binary_envelope_bytes": 2672,
+    "pnstore_assembly_git_blob": "e1df76a6adcda3e98234d23da76cec93ebff9f9c",
+    "pnstore_extent_utilization": 0.6788617886178862,
+    "pnstore_payload_limit": 3936,
+    "pnv_integrity_hash": "ab0026a492de827524a11a1f9c640559884820d2add42ab93160981790498da6",
+    "pnv_lineage_hash": "6705f52bd8f9eac836701a7c2d3561f7419c78c4c3aa457b83f41859aeb8a450",
+    "pnv_object_id": "a9a5e06a19ecf7972bf1136ae200559e5a2fef42fff4a2fae4fff141d71f6302",
+    "pnv_receipt_hash": "1d9052f0a5c22c321f70588d2776bca05f51a78e5e5f20e061e1c1e5e239cd1d",
+    "receipt_sha256": "448afa320a21b779588955fc0c7e64feee1ff3955fbfe39dbabd29b55bd11eb2",
+    "schema": "BIOOS_LIVE_AUX_STATE_MEMORY_PAUX_DNCRYPT_NATIVE_PNSTORE_V0_2",
+    "status": "PASS_LIVE_SOURCE_COMPACT_E2E"
+  },
+  "local_tests": {
+    "combined": "15/15 PASS",
+    "paux_exact_bridge_suite": "7/7 PASS",
+    "upstream_storage_suite": "8/8 PASS"
+  },
+  "open_runtime_gate": {
+    "ac_aux_status_present": false,
+    "pncs_fast_admission_present": false
+  },
+  "receipt_sha256": "ee6b60b20019e7edb604c6b5bfe08332e662066c4bbf88ecac52665197af36cf",
+  "schema": "PNV_PAUX_EXACT_BRIDGE_V0_1_RECEIPT",
+  "source_blobs": {
+    "src/pnv_state_memory/paux_exact.py": "73296bbced19d269dbb9309ecda47b12af07692f",
+    "tests/test_paux_exact.py": "324096841d554866e871555d9e66fbb84d879003"
+  },
+  "source_head_before_receipt": "b152312d7ed5116c9afa1609c7d56bb34fedfcb4",
+  "status": "PASS_LOCAL_AND_LIVE_READONLY_CROSS_REPO"
+}
