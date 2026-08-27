@@ -21,4 +21,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run QHTRI character-lineage conformance
+        env:
+          PYTHONPATH: src
         run: python -m unittest -v tests.test_m0_m11_analog_execution_v03
