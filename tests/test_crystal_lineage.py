@@ -1,8 +1,12 @@
+import copy
+import hashlib
 import math
 import numpy as np
 import pytest
 
 from pnv_state_memory.hilbert import HilbertStateSpace
+from pnv_state_memory.aux_tether import EventDrivenAUXTether
+from pnv_state_memory.paux_exact import bind_phase_checkpoint, reconstruct_phase_checkpoint
 from pnv_state_memory.crystal_lineage import (
     BOOT_CONTINUATION,
     BOOT_GAP,
@@ -110,3 +114,31 @@ def test_same_boot_configuration_change_requires_continuation():
 def test_spinor_sheet_is_derived_from_phase_index():
     assert ctx(phase=10).spinor_sheet == 0
     assert ctx(phase=11).spinor_sheet == 1
+
+
+def test_crystal_context_survives_paux_exact_roundtrip():
+    phi = np.linspace(-0.7, 1.9, 36, dtype="<f8")
+    raw = phi.tobytes()
+    h = HilbertStateSpace(36)
+    s = h.state(np.exp(1j * phi) / math.sqrt(36.0), label="phase36")
+    crystal = ctx(boot=3, phase=18)
+    checkpoint = checkpoint_with_crystal(
+        h,
+        s,
+        crystal,
+        relation=CRYSTAL_GENESIS,
+        metadata={"aux_sha256": hashlib.sha256(raw).hexdigest()},
+    )
+    tether = EventDrivenAUXTether()
+    binding = tether.commit(checkpoint)
+    receipt = copy.deepcopy(tether._receipts[binding.receipt_hash])
+    descriptor = bind_phase_checkpoint(
+        raw,
+        checkpoint,
+        binding.as_dict(),
+        receipt,
+        state_label="phase36",
+    )
+    restored = reconstruct_phase_checkpoint(raw, descriptor)
+    assert restored == checkpoint
+    assert context_from_checkpoint(restored) == crystal
