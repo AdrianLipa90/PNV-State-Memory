@@ -11,11 +11,19 @@ from .crystal_lineage import (
     BOOT_GAP,
     CRYSTAL_CHECKPOINT,
     CRYSTAL_GENESIS,
+    NEXUS_ACTIVATION,
     CrystalContext,
     CrystalLineageError,
     checkpoint_with_crystal,
     context_from_checkpoint,
     validate_crystal_transition,
+)
+from .nexus_activation import (
+    NexusActivationBinding,
+    NexusActivationError,
+    activation_from_checkpoint,
+    checkpoint_nexus_activation,
+    validate_nexus_activation_checkpoint,
 )
 from .library_backend import LibraryBundle, LibraryBundleBackend, LibraryBundleError
 from .cruzer_backend import CruzerBackend, CruzerBackendError
