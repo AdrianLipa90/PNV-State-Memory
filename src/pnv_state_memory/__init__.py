@@ -25,6 +25,18 @@ from .nexus_activation import (
     checkpoint_nexus_activation,
     validate_nexus_activation_checkpoint,
 )
+from .analog_state import (
+    AnalogStateError,
+    checkpoint_record as analog_checkpoint_record,
+    exact_rational,
+    observed_scalar,
+    phase_rational_turns,
+    realization_binding,
+    semantic_commitment,
+    semantic_normal_form,
+    symbolic_constant,
+    validate_annotation as validate_analog_annotation,
+)
 from .library_backend import LibraryBundle, LibraryBundleBackend, LibraryBundleError
 from .cruzer_backend import CruzerBackend, CruzerBackendError
 from .qcruzer_phase_store import QCRUZERPhaseState, QCRUZERPhaseStore
