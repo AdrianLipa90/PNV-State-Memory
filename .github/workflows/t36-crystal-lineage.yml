@@ -1,0 +1,26 @@
+name: T36 Crystal Lineage
+
+on:
+  push:
+    branches:
+      - feat/pnv-state-memory-t36-crystal-lineage
+  pull_request:
+    paths:
+      - 'src/pnv_state_memory/**'
+      - 'tests/**'
+      - '.github/workflows/t36-crystal-lineage.yml'
+
+jobs:
+  crystal-lineage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run storage, PAUX and crystal lineage conformance
+        env:
+          PYTHONPATH: src
+        run: pytest -q tests/test_storage.py tests/test_paux_exact.py tests/test_crystal_lineage.py
