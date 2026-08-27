@@ -1,0 +1,25 @@
+name: QHTRI M0-M11 Analog Execution
+
+on:
+  push:
+    branches:
+      - feat/pnv-state-memory-qhtri-m0-m11-analog
+  pull_request:
+    paths:
+      - 'src/pnv_state_memory/m0_m11_analog_execution.py'
+      - 'tests/test_m0_m11_analog_execution.py'
+      - 'spec/QHTRI_M0_M11_ANALOG_EXECUTION_STATE_V0_1.md'
+      - '.github/workflows/qhtri-m0-m11-analog-execution.yml'
+
+jobs:
+  qhtri-memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run QHTRI M0-M11 semantic execution tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest -v tests.test_m0_m11_analog_execution
