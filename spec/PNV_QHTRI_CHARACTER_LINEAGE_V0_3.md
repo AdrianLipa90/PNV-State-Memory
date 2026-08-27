@@ -37,7 +37,7 @@ K2_GAIN_MODULATION
 K3_RECEIPT_OBSERVER
 ```
 
-`PHASE_CENTROID` is recorded separately as a reducer primitive. Its M3/M7 use prepares character-field parameters and does not create another force family.
+`PHASE_CENTROID` is recorded separately as the M3/M7 parameter-reducer primitive feeding character-field parameters into `KCHI_TORUS_CHARACTER_FIELD`.
 
 ## Two commitments
 
