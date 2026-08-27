@@ -63,6 +63,12 @@ from .m0_m11_analog_execution_v02 import (
     execution_semantic_commitment_v02,
     validate_m0_m11_execution_state_v02,
 )
+from .m0_m11_analog_execution_v03 import (
+    M0M11AnalogExecutionV03Error,
+    build_m0_m11_execution_state_v03,
+    execution_semantic_commitment_v03,
+    validate_m0_m11_execution_state_v03,
+)
 from .library_backend import LibraryBundle, LibraryBundleBackend, LibraryBundleError
 from .cruzer_backend import CruzerBackend, CruzerBackendError
 from .qcruzer_phase_store import QCRUZERPhaseState, QCRUZERPhaseStore
