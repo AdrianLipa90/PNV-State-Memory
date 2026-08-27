@@ -1,0 +1,33 @@
+{
+  "schema": "PNV_NEXUS_ACTIVATION_LOCAL_BEHAVIORAL_V0_1",
+  "status": "PASS_LOCAL_BEHAVIORAL_SOURCE_RECONSTRUCTION",
+  "epistemic_operator": "CHYBA",
+  "canon_allowed": false,
+  "branch": "feat/pnv-state-memory-t36-crystal-lineage",
+  "tests": {
+    "happy_path_identity_preserving_activation": "PASS",
+    "wrong_source_object_rejected": "PASS",
+    "phase_context_mismatch_rejected": "PASS",
+    "active_set_over_16_rejected": "PASS",
+    "authority_promotion_attempt_rejected": "PASS",
+    "activation_binding_tamper_detected": "PASS",
+    "total": "6/6 PASS"
+  },
+  "boundary": {
+    "exact_checkout_pytest": "NOT_RUN",
+    "reason": "GitHub-hosted runner was not assigned to current project workflows; local check reconstructed the just-written contract behavior.",
+    "ci_promotion_allowed": false,
+    "main_modified": false
+  },
+  "invariants": {
+    "nexus_is_derived_working_state": true,
+    "active_limit": 16,
+    "crystal_identity_preserved": true,
+    "configuration_preserved": true,
+    "boot_epoch_preserved": true,
+    "phase_index_preserved": true,
+    "hilbert_state_id_preserved": true,
+    "authority_grant": false,
+    "semantic_equivalence_grant": false
+  }
+}

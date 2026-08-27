@@ -1,0 +1,45 @@
+{
+  "schema": "PNV_STATE_MEMORY_T36_ANALOG_PHASE_ADAPTER_V0_1_RECEIPT",
+  "status": "PASS_LOCAL_BEHAVIORAL_SOURCE_RECONSTRUCTION_CI_INFRA_UNRESOLVED",
+  "epistemic_operator": "CHYBA",
+  "canon_allowed": false,
+  "branch": "feat/pnv-state-memory-analog-native",
+  "source_head_before_receipt": "4fcd8136ed0b12d30959605ae75362c6e5869cb0",
+  "source_blobs": {
+    "src/pnv_state_memory/analog_state.py": "af1fefc9850b970ccb4b6ded8474445ad18e05e0",
+    "src/pnv_state_memory/t36_phase_adapter.py": "e052a1b3bd0ed80582bc04f874a444a0b8ffb0ef",
+    "tests/test_t36_phase_adapter.py": "6a188c5f4df2e18b968e541d8f449e2c911477ff"
+  },
+  "adapter": {
+    "semantic_domain": "T36_PHASE_FIELD",
+    "adapter_id": "IEEE754_F64_LE_36",
+    "fidelity_class": "EXACT_SAMPLE",
+    "dimension": 36,
+    "realization_bytes": 288,
+    "semantic_identity_depends_on_ieee_layout": false,
+    "realization_identity_depends_on_exact_sample_bytes": true
+  },
+  "local_behavioral_checks": {
+    "signed_zero_same_semantic_commitment": "PASS",
+    "signed_zero_distinct_realization_identity": "PASS",
+    "map_order_invariance": "PASS",
+    "tick_changes_semantic_commitment": "PASS",
+    "source_receipt_changes_semantic_commitment": "PASS",
+    "evidence_annotation_preserves_semantic_commitment": "PASS",
+    "evidence_annotation_creates_new_checkpoint_object": "PASS",
+    "canonical_finite_materialization_byte_exact": "PASS"
+  },
+  "github_actions": {
+    "latest_run_id": 33102360013,
+    "latest_job_id": 98623122245,
+    "conclusion": "failure",
+    "executed_steps_available": false,
+    "classification": "CI_INFRASTRUCTURE_UNRESOLVED",
+    "source_regression_inferred": false
+  },
+  "live_runtime": {
+    "current_container_has_ciel_noema_surface": false,
+    "live_witness": "PENDING_LIVE_SURFACE"
+  },
+  "main_modified": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "T36_CRYSTAL_LINEAGE_LOCAL_CONFORMANCE_V0_1",
+  "status": "PASS_LOCAL_BEHAVIORAL_CI_PENDING",
+  "epistemic_operator": "CHYBA",
+  "canon_allowed": false,
+  "branch": "feat/pnv-state-memory-t36-crystal-lineage",
+  "local_test_result": {
+    "storage_suite": "PASS",
+    "paux_exact_suite": "PASS",
+    "crystal_lineage_suite": "PASS",
+    "combined": "23/23 PASS",
+    "runtime_seconds": 0.45
+  },
+  "verified_invariants": [
+    "CRYSTAL_GENESIS_IS_ROOT",
+    "CRYSTAL_ID_CONTINUITY",
+    "GENESIS_ANCHOR_COMMITMENT_CONTINUITY",
+    "PHASE_INDEX_NONREGRESSION_WITHIN_BOOT",
+    "BOOT_GAP_INCREMENTS_BOOT_EPOCH_EXACTLY_ONCE",
+    "BOOT_GAP_DOES_NOT_ADVANCE_PHASE_INDEX",
+    "BOOT_GAP_PRESERVES_STATE_ID",
+    "CONFIGURATION_CHANGE_REQUIRES_BOOT_CONTINUATION",
+    "BOOT_CONTINUATION_DESCENDS_FROM_BOOT_GAP",
+    "PAUX_EXACT_RECONSTRUCTS_CRYSTAL_CONTEXT"
+  ],
+  "github_actions": {
+    "workflow": ".github/workflows/t36-crystal-lineage.yml",
+    "run_observed_at_receipt_creation": false,
+    "status": "PENDING"
+  },
+  "main_modified": false,
+  "device_backed_reboot_continuity": "PENDING_CROSS_REPO"
+}

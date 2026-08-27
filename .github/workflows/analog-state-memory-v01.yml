@@ -1,0 +1,26 @@
+name: Analog State Memory v0.1
+
+on:
+  push:
+    branches:
+      - feat/pnv-state-memory-analog-native
+  workflow_dispatch:
+
+jobs:
+  analog-state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated test dependency
+        run: python -m pip install pytest
+      - name: Run analog-state T36 phase and identity tests
+        env:
+          PYTHONPATH: src
+        run: >-
+          python -m pytest -q
+          tests/test_analog_state.py
+          tests/test_t36_phase_adapter.py
+          tests/test_t36_identity_state.py
