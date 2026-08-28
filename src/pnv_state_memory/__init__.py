@@ -51,6 +51,15 @@ from .t36_identity_state import (
     t36_identity_semantic_state,
     validate_identity_continuity,
 )
+from .liminal_file_v01 import (
+    LiminalFileError,
+    consolidation_checkpoint,
+    content_commitment as liminal_content_commitment,
+    file_id as liminal_file_id,
+    liminal_segment,
+    recover_committed_chain,
+    verify_liminal_segment,
+)
 from .library_backend import LibraryBundle, LibraryBundleBackend, LibraryBundleError
 from .cruzer_backend import CruzerBackend, CruzerBackendError
 from .qcruzer_phase_store import QCRUZERPhaseState, QCRUZERPhaseStore
