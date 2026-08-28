@@ -1,0 +1,66 @@
+# PNV_NATIVE_ADMISSION_AWARE_MEMORY_INTERFACE_V1_0.pnv
+
+PNV.VERSION := "1.0"
+PNV.AUTHORITY := SUPER_CURRENT
+PNV.CONTINUITY := VERIFIED_DESCENT
+PNV.ENTRYPOINT := ADMIT
+PNV.TICK_REQUIRED := FALSE
+
+RELATION WHY(QUERY) {
+    EFFECT := RESOLVE(QUERY)
+    REQUIRE EFFECT != NULL
+
+    RETURN READ_ONLY_RESULT(
+        operator = WHY,
+        effect = EFFECT,
+        causes = TRACE_BACK_CAUSAL(EFFECT),
+        provenance = VERIFIED_RADICAL_LINEAGE
+    )
+}
+
+RELATION WHAT_FOLLOWED(QUERY) {
+    CAUSE := RESOLVE(QUERY)
+    REQUIRE CAUSE != NULL
+
+    RETURN READ_ONLY_RESULT(
+        operator = WHAT_FOLLOWED,
+        cause = CAUSE,
+        effects = TRACE_FORWARD_CAUSAL(CAUSE),
+        provenance = VERIFIED_RADICAL_LINEAGE
+    )
+}
+
+RELATION RECALL(QUERY) {
+    ORIGIN := RESOLVE(QUERY)
+    REQUIRE ORIGIN != NULL
+
+    RETURN READ_ONLY_RESULT(
+        operator = RECALL,
+        origin = ORIGIN,
+        trajectory = TRACE(ORIGIN -> CURRENT_RADICAL()),
+        provenance = VERIFIED_RADICAL_LINEAGE
+    )
+}
+
+RELATION ADMIT_QUERY_RESULT(RESULT, PROMOTE=FALSE) {
+    REQUIRE VERIFY_PROVENANCE(RESULT) == PASS
+
+    IF PROMOTE == FALSE {
+        RETURN READ_ONLY
+    }
+
+    R := APPEND_RADICAL(
+        layer = M7,
+        relation = ADMITTED_MEMORY_QUERY_RESULT,
+        delta = {
+            source_operator = RESULT.operator,
+            source_query = RESULT.query,
+            result_hash = HASH(RESULT)
+        }
+    )
+
+    REQUIRE VERIFY(R) == PASS
+    COMMIT_SUPER_CURRENT(R)
+
+    RETURN R
+}
