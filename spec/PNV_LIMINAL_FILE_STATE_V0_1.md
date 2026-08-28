@@ -16,13 +16,25 @@ S_n -> Lambda_n(tau) -> CONSOLIDATION -> S_(n+1)
 parent_object_id
 [tau_start, tau_end]
 active M0-M11 layers
-carrier commitment
+carrier_commitment
 whole-lane T36 witness commitment
 evidence
 segment commitment
 ```
 
 The interval is exact rational state. Whole 36D lanes are carried semantically; M-layer semantics are not assigned by coordinate position.
+
+For the PNCS v0.1 carrier integration, the commitment holonomy is exact:
+
+```text
+PNCS.frame_commitment(frame)
+  -> PNV Liminal segment carrier_commitment
+
+PNCS.witness_commitment(frame.witness)
+  -> PNV Liminal segment t36_witness_commitment
+```
+
+State Memory therefore persists the identity of the PNCS carrier and witness while remaining independent from the PNCS implementation itself.
 
 ## Identity axes
 
@@ -48,6 +60,8 @@ evidence
 
 Recovery admits the contiguous verified checkpoint chain. A Liminal segment after the last verified checkpoint remains a tail available for later recovery/consolidation handling.
 
+The BioOS persistence layer must derive its file/content/checkpoint binding from this checkpoint rather than accepting an unrelated checkpoint identity.
+
 ## Liminal Memory protection
 
 M8 identity/role continuity uses the existing protected-memory rule and requires explicit identity authority for a segment that writes M8.
@@ -56,7 +70,7 @@ M8 identity/role continuity uses the existing protected-memory rule and requires
 
 ```text
 PNCS Tau Frame Codec
-  -> carrier commitment + T36 witness commitment
+  -> frame_commitment + T36 witness_commitment
   -> PNV Liminal File State
   -> State Memory consolidation checkpoint
   -> BioOS PNLF persistence manifest
