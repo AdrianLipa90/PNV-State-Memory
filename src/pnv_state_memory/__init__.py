@@ -51,6 +51,24 @@ from .t36_identity_state import (
     t36_identity_semantic_state,
     validate_identity_continuity,
 )
+from .m0_m11_analog_execution import (
+    M0M11AnalogExecutionError,
+    build_m0_m11_execution_state,
+    execution_semantic_commitment,
+    validate_m0_m11_execution_state,
+)
+from .m0_m11_analog_execution_v02 import (
+    M0M11AnalogExecutionV02Error,
+    build_m0_m11_execution_state_v02,
+    execution_semantic_commitment_v02,
+    validate_m0_m11_execution_state_v02,
+)
+from .m0_m11_analog_execution_v03 import (
+    M0M11AnalogExecutionV03Error,
+    build_m0_m11_execution_state_v03,
+    execution_semantic_commitment_v03,
+    validate_m0_m11_execution_state_v03,
+)
 from .liminal_file_v01 import (
     LiminalFileError,
     checkpoint_bytes,
