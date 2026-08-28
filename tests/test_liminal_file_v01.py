@@ -4,11 +4,14 @@ import pytest
 
 from pnv_state_memory.liminal_file_v01 import (
     LiminalFileError,
+    checkpoint_bytes,
+    checkpoint_from_bytes,
     consolidation_checkpoint,
     content_commitment,
     file_id,
     liminal_segment,
     recover_committed_chain,
+    verify_checkpoint,
     verify_liminal_segment,
 )
 
@@ -25,6 +28,18 @@ def _segment(parent=ONE32, start=Fraction(0), end=Fraction(2), layers=("M2", "M7
         active_layers=layers,
         carrier_commitment=ZERO32,
         t36_witness_commitment=TWO32,
+        evidence={"source": "test"},
+    )
+
+
+def _checkpoint(segment=None):
+    s = segment or _segment()
+    return consolidation_checkpoint(
+        parent_object_id=s["parent_object_id"],
+        segment=s,
+        file_id_value=file_id(b"genesis-A"),
+        cumulative_content_commitment=content_commitment(b"alpha"),
+        generation=0,
         evidence={"source": "test"},
     )
 
@@ -55,17 +70,27 @@ def test_file_identity_content_and_checkpoint_identity_are_distinct():
     fid = file_id(b"genesis-A")
     c0 = content_commitment(b"alpha")
     c1 = content_commitment(b"alpha-beta")
-    s = _segment()
-    cp = consolidation_checkpoint(
-        parent_object_id=ONE32,
-        segment=s,
-        file_id_value=fid,
-        cumulative_content_commitment=c0,
-        generation=0,
-    )
+    cp = _checkpoint()
     assert fid != c0 != cp["object_id"]
     assert c0 != c1
     assert file_id(b"genesis-A") == fid
+
+
+def test_checkpoint_canonical_serialization_roundtrip():
+    s = _segment()
+    cp = _checkpoint(s)
+    verify_checkpoint(cp, segment=s)
+    raw = checkpoint_bytes(cp)
+    assert raw == checkpoint_bytes(cp)
+    restored = checkpoint_from_bytes(raw)
+    assert restored == cp
+
+
+def test_checkpoint_serialization_tamper_fails_closed():
+    cp = _checkpoint()
+    raw = checkpoint_bytes(cp).replace(b'"generation":0', b'"generation":1')
+    with pytest.raises(LiminalFileError, match="object identity mismatch"):
+        checkpoint_from_bytes(raw)
 
 
 def test_torn_liminal_tail_is_not_admitted():
