@@ -145,6 +145,62 @@ def consolidation_checkpoint(
     return core
 
 
+def verify_checkpoint(checkpoint: Mapping[str, Any], *, segment: Mapping[str, Any] | None = None) -> None:
+    required = {
+        "schema",
+        "parent_object_id",
+        "file_id",
+        "generation",
+        "segment_commitment",
+        "tau_end",
+        "cumulative_content_commitment",
+        "evidence",
+        "object_id",
+    }
+    missing = required.difference(checkpoint)
+    if missing:
+        raise LiminalFileError(f"missing checkpoint fields: {sorted(missing)}")
+    if checkpoint["schema"] != CHECKPOINT_SCHEMA:
+        raise LiminalFileError("checkpoint schema mismatch")
+    _hex32(str(checkpoint["parent_object_id"]), "parent_object_id")
+    _hex32(str(checkpoint["file_id"]), "file_id")
+    _hex32(str(checkpoint["segment_commitment"]), "segment_commitment")
+    _hex32(str(checkpoint["cumulative_content_commitment"]), "cumulative_content_commitment")
+    _hex32(str(checkpoint["object_id"]), "object_id")
+    generation = checkpoint["generation"]
+    if isinstance(generation, bool) or not isinstance(generation, int) or generation < 0:
+        raise LiminalFileError("generation must be a non-negative integer")
+    as_fraction(checkpoint["tau_end"])
+    raw = {k: checkpoint[k] for k in required if k != "object_id"}
+    expected = hashlib.blake2b(CHECKPOINT_DOMAIN + _canonical(raw), digest_size=32).hexdigest()
+    if expected != checkpoint["object_id"]:
+        raise LiminalFileError("checkpoint object identity mismatch")
+    if segment is not None:
+        verify_liminal_segment(segment)
+        if checkpoint["parent_object_id"] != segment["parent_object_id"]:
+            raise LiminalFileError("checkpoint parent mismatch")
+        if checkpoint["segment_commitment"] != segment["segment_commitment"]:
+            raise LiminalFileError("checkpoint segment commitment mismatch")
+        if checkpoint["tau_end"] != segment["tau_end"]:
+            raise LiminalFileError("checkpoint tau endpoint mismatch")
+
+
+def checkpoint_bytes(checkpoint: Mapping[str, Any]) -> bytes:
+    verify_checkpoint(checkpoint)
+    return _canonical(dict(checkpoint))
+
+
+def checkpoint_from_bytes(raw: bytes | bytearray | memoryview) -> dict[str, Any]:
+    try:
+        value = json.loads(bytes(raw).decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise LiminalFileError("invalid checkpoint serialization") from exc
+    if not isinstance(value, dict):
+        raise LiminalFileError("checkpoint serialization must decode to an object")
+    verify_checkpoint(value)
+    return value
+
+
 def recover_committed_chain(
     *,
     genesis_object_id: str,
@@ -158,16 +214,9 @@ def recover_committed_chain(
             raise LiminalFileError("liminal lineage parent mismatch")
         if checkpoint is None:
             break
-        if checkpoint.get("schema") != CHECKPOINT_SCHEMA:
-            raise LiminalFileError("checkpoint schema mismatch")
-        if checkpoint.get("parent_object_id") != parent:
+        verify_checkpoint(checkpoint, segment=segment)
+        if checkpoint["parent_object_id"] != parent:
             raise LiminalFileError("checkpoint parent mismatch")
-        if checkpoint.get("segment_commitment") != segment.get("segment_commitment"):
-            raise LiminalFileError("checkpoint segment commitment mismatch")
-        raw = {k: v for k, v in checkpoint.items() if k != "object_id"}
-        expected = hashlib.blake2b(CHECKPOINT_DOMAIN + _canonical(raw), digest_size=32).hexdigest()
-        if expected != checkpoint.get("object_id"):
-            raise LiminalFileError("checkpoint object identity mismatch")
         admitted.append(dict(checkpoint))
         parent = str(checkpoint["object_id"])
     return {
