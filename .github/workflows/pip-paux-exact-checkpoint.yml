@@ -1,0 +1,27 @@
+name: Pip PAUX exact checkpoint conformance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/test_pip_paux_exact_causal_checkpoint.py'
+      - 'tests/test_paux_exact.py'
+      - 'src/pnv_state_memory/**'
+      - '.github/workflows/pip-paux-exact-checkpoint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pytest
+      - env:
+          PYTHONPATH: src
+        run: python -m pytest -q tests/test_paux_exact.py tests/test_pip_paux_exact_causal_checkpoint.py
